@@ -19,11 +19,12 @@ One chunk at a time, each leaving the app working.
 | 2.6 | Remove card data everywhere | Orders still work | Opus design, Sonnet build |
 | **3** | **Put it on Azure** | | |
 | 3.1 | Budget alert, resource group, GitHub OIDC sign-in | Pipeline can deploy | Sonnet |
-| 3.2 | Bicep: registry, identities, Key Vault, logging | Deployed | Sonnet |
+| 3.2 | Bicep: VNet, NSG, private DNS, registry, identities, Key Vault, logging | Deployed | Sonnet |
 | 3.3 | Bicep: PostgreSQL with the vector extension | Deployed | Sonnet |
 | 3.4 | Health checks and settings needed outside local | Services start cleanly in containers | Sonnet |
-| 3.5 | Bicep: Container Apps and deploy pipeline | An order works on Azure | Sonnet, Opus review |
-| 3.6 | Tear down and rebuild; stop and start | Both work from one command | Sonnet |
+| 3.5 | Bicep: Container Apps and deploy pipeline, apps not yet public | An order works on Azure | Sonnet, Opus review |
+| 3.6 | Bicep: Front Door, WAF rules, header check | Direct access to the apps is refused | Sonnet, Opus review |
+| 3.7 | Tear down and rebuild; stop and start | Both work from one command | Sonnet |
 | **4** | **Take payment** | | |
 | 4.1 | Design the new order flow | Agreed | Opus |
 | 4.2 | Honest order errors; lost events retried and dead-lettered | Failures are visible | Sonnet |

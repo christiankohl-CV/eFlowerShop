@@ -7,6 +7,7 @@ Learn how an online shop works by taking this eShop copy and running one small, 
 | Document | Contents |
 |---|---|
 | [architecture.md](architecture.md) | The design and what must be fixed |
+| [deployment.md](deployment.md) | Network diagram, security and cost in AUD |
 | [roadmap.md](roadmap.md) | Small chunks in order, with the model for each |
 
 ## In and out of scope
@@ -17,7 +18,7 @@ Learn how an online shop works by taking this eShop copy and running one small, 
 | A dev environment | Production environment |
 | Security fixes | Admin web and mobile app |
 | Stripe in test mode | Braintree, couriers, delivery slots, guest checkout |
-| Bicep and a deploy pipeline | Custom domains, edge firewall |
+| Bicep and a deploy pipeline | Custom domains, managed firewall rules |
 
 The earlier multi-tenant plan is in git history (`git log -- docs/plan`).
 
@@ -28,8 +29,10 @@ The earlier multi-tenant plan is in git history (`git log -- docs/plan`).
 | 1 | This is a learning project, not yet a product | No clients yet |
 | 2 | One shop, any kind of item | Keeps it small and cheap |
 | 3 | Business idea (Shopify partner or Azure consulting) is explored separately | Different goal; needs no code |
+| 4 | Australia East region, prices in AUD | The shop is in Australia |
+| 5 | Azure Front Door as the single entry point | Security |
 
-Proposed, not yet confirmed: Bicep, Stripe first, dev environment only.
+Proposed, not yet confirmed: Bicep, Front Door Standard, access limited to your IP, Stripe first, dev environment only.
 
 ## Business track (no code)
 
@@ -44,7 +47,6 @@ Proposed, not yet confirmed: Bicep, Stripe first, dev environment only.
 
 ## Open questions
 
-1. Bicep, or Terraform because you want to learn it?
-2. What monthly Azure spend is acceptable?
-3. Which region and currency?
-4. Should the dev site be open to anyone, or only to you?
+1. Is the monthly cost in [deployment.md](deployment.md) acceptable?
+2. Should the dev site be limited to your IP address?
+3. Is there existing networking to connect to?

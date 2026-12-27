@@ -23,6 +23,8 @@ Found by reading the code, not by running it.
 
 ## Azure, kept cheap
 
+The network, security and costs are in [deployment.md](deployment.md).
+
 | Need | Choice for dev | Cost note |
 |---|---|---|
 | Services | Container Apps | Order processor and event consumers must stay running |
