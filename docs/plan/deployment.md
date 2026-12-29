@@ -1,6 +1,6 @@
 # Deployment, network and cost
 
-Proposed design for the dev environment in **Australia East**.
+Design for the dev environment in **Australia East**.
 
 ## Diagram
 
@@ -33,6 +33,9 @@ flowchart TB
                 pekv["Private endpoint"]
             end
         end
+    end
+
+    subgraph keep["Resource group: rg-shop-keep-aue (not deleted)"]
         kv["Key Vault<br/>public access off"]
         acr["Container Registry Basic<br/>managed identity pull"]
         logs["Log Analytics and Application Insights"]
@@ -54,6 +57,17 @@ flowchart TB
 ```
 
 Private DNS zones resolve PostgreSQL and Key Vault inside the VNet. The order processor reads the database; the payment processor only uses events.
+
+## Deleting between sessions
+
+| Resource group | Holds | Between sessions |
+|---|---|---|
+| `rg-shop-dev-aue` | Network, Front Door, Container Apps, PostgreSQL, private endpoint | Deleted |
+| `rg-shop-keep-aue` | Registry, Key Vault (including the signing key and secrets), logs, budget | Kept |
+
+- Database contents are lost on each delete, so the services must seed sample data on start.
+- A manual GitHub Actions workflow creates the environment, and another deletes it.
+- Your IP address is passed to Bicep as a deployment value, not committed. Redeploy the firewall rule if your address changes.
 
 ## How it is secured
 
@@ -84,11 +98,13 @@ Unit prices are from the Azure retail price API for Australia East, December 202
 | **Total** | **about 210 to 510** | **about 40 to 50** |
 
 - Container Apps figures deduct the monthly free grant (180,000 vCPU-seconds and 360,000 GiB-seconds).
-- The 60-hour column assumes everything except the registry is deleted between sessions.
+- The 60-hour column assumes the environment is deleted between sessions; the registry stays.
 - **Front Door Premium** adds managed WAF rules and private connections to the apps. Its base fee is 497 a month, and the private endpoint on the Container Apps environment adds about 110. Not recommended for learning.
 - Deleting Front Door means its `azurefd.net` address can change on rebuild, and it takes some minutes to start serving.
 
 ## To confirm
+
+- Whether deployment can write secrets to a Key Vault with public access off.
 
 - "My networking": is there an existing network, VPN or DNS that this must connect to? If so, its address ranges must not overlap `10.20.0.0/22`.
 - Do you have a domain name to use?

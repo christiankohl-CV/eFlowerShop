@@ -31,8 +31,12 @@ The earlier multi-tenant plan is in git history (`git log -- docs/plan`).
 | 3 | Business idea (Shopify partner or Azure consulting) is explored separately | Different goal; needs no code |
 | 4 | Australia East region, prices in AUD | The shop is in Australia |
 | 5 | Azure Front Door as the single entry point | Security |
+| 6 | Front Door Standard | Own firewall rules are enough for learning |
+| 7 | Dev site reachable from my IP address only | Keeps bots and strangers out |
+| 8 | Delete the environment between sessions | Biggest saving |
+| 9 | Bicep | Azure only, already familiar |
 
-Proposed, not yet confirmed: Bicep, Front Door Standard, access limited to your IP, Stripe first, dev environment only.
+Proposed, not yet confirmed: Stripe first, dev environment only.
 
 ## Business track (no code)
 
@@ -47,6 +51,5 @@ Proposed, not yet confirmed: Bicep, Front Door Standard, access limited to your 
 
 ## Open questions
 
-1. Is the monthly cost in [deployment.md](deployment.md) acceptable?
-2. Should the dev site be limited to your IP address?
-3. Is there existing networking to connect to?
+1. Is there existing networking to connect to?
+2. Do you have a domain name to use?
