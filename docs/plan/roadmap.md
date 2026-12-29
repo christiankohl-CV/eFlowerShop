@@ -8,7 +8,7 @@ One chunk at a time, each leaving the app working.
 |---|---|---|---|
 | **1** | **Get it running** | | |
 | 1.1 | Run it locally and place an order | It works, and you have seen each service in the Aspire dashboard | Sonnet |
-| 1.2 | Run the tests; tidy CI and remove `ci.yml` | Green check on a branch | Sonnet |
+| 1.2 | Tidy CI, remove `ci.yml`, point `package-lock.json` at the public npm registry | Green check on a branch | Sonnet |
 | 1.3 | Add CLAUDE.md with build and test commands | | Haiku |
 | **2** | **Make it safe** | | |
 | 2.1 | Replace the committed signing key | Key gone from the code | Sonnet, Opus review |
@@ -31,5 +31,10 @@ One chunk at a time, each leaving the app working.
 | 4.3 | Stripe test checkout and webhook | Test order paid | Sonnet, Opus review |
 | **5** | **Make it yours** | | |
 | 5.1 | Your shop name, look and products | | Sonnet |
+
+**Progress**
+
+- 1.1 done in a cloud session: build succeeds, 123 tests pass, and the 4 browser tests pass, including placing an order (payment simulated).
+- Found on the way: `package-lock.json` points at a Microsoft package feed, and Identity downloads front-end files from `cdnjs` at build time.
 
 **Optional next steps**, each a separate lesson: a product admin page, Service Bus instead of RabbitMQ, a prod environment, Braintree, multi-tenancy.
